@@ -4076,7 +4076,9 @@ wysihtml5.browser = (function() {
       return element.classList.remove(className);
     }
     
-    element.className = element.className.replace(new RegExp("(^|\\s+)" + className + "(\\s+|$)"), " ");
+    // Escape special regex characters to prevent ReDoS
+    var escapedClassName = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    element.className = element.className.replace(new RegExp("(^|\\s+)" + escapedClassName + "(\\s+|$)"), " ");
   };
   
   api.hasClass = function(element, className) {
@@ -4085,7 +4087,9 @@ wysihtml5.browser = (function() {
     }
     
     var elementClassName = element.className;
-    return (elementClassName.length > 0 && (elementClassName == className || new RegExp("(^|\\s)" + className + "(\\s|$)").test(elementClassName)));
+    // Escape special regex characters to prevent ReDoS
+    var escapedClassName = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return (elementClassName.length > 0 && (elementClassName == className || new RegExp("(^|\\s)" + escapedClassName + "(\\s|$)").test(elementClassName)));
   };
 })(wysihtml5);
 wysihtml5.dom.contains = (function() {
